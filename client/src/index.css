@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #1E293B;
+  --color-brand-accent1: #2563EB;
+  --color-brand-accent2: #F97316;
+  --color-brand-accent3: #16A34A;
+  --color-brand-background: #F8FAFC;
+  --color-brand-card: #FFFFFF;
+  --color-brand-textSecondary: #64748B;
+  --color-brand-border: #E2E8F0;
+}
+
+:root {
+  /* Gradient Core */
+  --blue-soft: #7C8CFF;
+  --aqua-glow: #A5F3FC;
+  --purple-soft: #C4B5FD;
+  --pink-soft: #FBCFE8;
+
+  /* UI */
+  --bg: #F5F7FF;
+  --card: rgba(255, 255, 255, 0.6);
+  --border: #E2E8F0;
+
+  /* Text */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+
+  /* Buttons */
+  --primary: #6366F1;
+  --primary-hover: #4F46E5;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Full-screen root — NO max-width, NO centering */
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Heading Reset ──────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── Text Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(37, 99, 235, 0.15);
+  color: #1E293B;
+}
+
+/* ── Focus ring (accessibility) ─────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Animation Keyframes ────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Skeleton Loader ────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Utility Classes ────────────────────────────────────────────── */
+.animate-fadeIn  { animation: fadeIn  0.4s ease forwards; }
+.animate-slideUp { animation: slideUp 0.4s ease forwards; }
+.animate-slideIn { animation: slideIn 0.3s ease forwards; }
+.animate-pulse   { animation: pulse  1.5s ease-in-out infinite; }
+.animate-spin    { animation: spin   1s linear infinite; }
+
+.strategy-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .strategy-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Page Padding ───────────────────────────────────────────── */
+.page-pad {
+  padding: 16px;
+}
+@media (min-width: 640px) {
+  .page-pad { padding: 24px; }
+}
+@media (min-width: 1024px) {
+  .page-pad { padding: 32px; }
+}
+
+/* ── Two-column form+output layout (Strategy / Marketing) ──── */
+.form-output-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .form-output-grid {
+    grid-template-columns: 340px 1fr;
+  }
+}
+.form-output-grid-wide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .form-output-grid-wide {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+/* ── Settings two-column: nav + content ─────────────────────── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .settings-grid {
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+  }
+}
+
+/* Settings tab nav: horizontal scroll on mobile ─────────────── */
+.settings-tab-nav {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 6px;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.settings-tab-nav::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .settings-tab-nav {
+    flex-direction: column;
+    overflow-x: visible;
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* Settings header: stack on mobile ─────────────────────────── */
+.settings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+@media (min-width: 640px) {
+  .settings-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.settings-completion-bar {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .settings-completion-bar { width: 240px; }
+}
+
+/* ── Festival cards grid ────────────────────────────────────── */
+.festival-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 480px) {
+  .festival-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .festival-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Festival AI result grid (2col) ─────────────────────────── */
+.festival-result-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .festival-result-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Marketing hashtag/discount 2-col ───────────────────────── */
+.marketing-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .marketing-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Insights 2-col split ───────────────────────────────────── */
+.insights-chart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .insights-chart-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.insights-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .insights-main-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* ── Insights stat cards ────────────────────────────────────── */
+.insights-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .insights-stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Settings profile/account form 2-col ───────────────────── */
+.settings-form-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .settings-form-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── AI Opportunity panel heading ───────────────────────────── */
+.ai-oppr-heading {
+  max-width: 100%;
+  font-size: 22px;
+}
+@media (min-width: 640px) {
+  .ai-oppr-heading {
+    max-width: 80%;
+    font-size: 30px;
+  }
+}
+
+/* ── Festival generate banner ───────────────────────────────── */
+.festival-generate-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(135deg, #1E293B, #1e3a5f);
+  border-radius: 20px;
+  padding: 20px;
+}
+@media (min-width: 640px) {
+  .festival-generate-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+  }
+}
+
+/* ── Festival action buttons row ────────────────────────────── */
+.festival-action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+@media (min-width: 640px) {
+  .festival-action-row {
+    flex-direction: row;
+  }
+}
+
+/* ── Strategy action buttons row ────────────────────────────── */
+.strategy-action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+@media (min-width: 480px) {
+  .strategy-action-row {
+    flex-direction: row;
+  }
+}
+
+/* ── Dashboard Opportunity panel buttons ────────────────────── */
+.dash-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (min-width: 480px) {
+  .dash-cta-row {
+    flex-direction: row;
+  }
+}
+
+/* ── Heatmap calendar scrollable on mobile ──────────────────── */
+.heatmap-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(42px, 1fr));
+  gap: 4px;
+  min-width: 480px;
+}
+
+/* ── Integrations row: stack on mobile ──────────────────────── */
+.integrations-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+@media (min-width: 480px) {
+  .integrations-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
