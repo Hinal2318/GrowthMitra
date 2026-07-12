@@ -260,11 +260,15 @@ const MarketingTools = () => {
                       <div style={{ fontSize: '14px', fontWeight: 700, color: '#1E293B' }}>Marketing Poster</div>
                     </div>
                     <div style={{ display: 'flex', gap: '6px' }}>
-                      {[{ key: 'instagram', label: '1:1' }, { key: 'story', label: '9:16' }].map(({ key, label }) => (
+                      {[
+                        { key: 'instagram', label: '1:1 Instagram' },
+                        { key: 'story',     label: '9:16 Story' },
+                        { key: 'feed',      label: '4:5 Feed' },
+                      ].map(({ key, label }) => (
                         <button key={key} onClick={() => setPosterSize(key)}
                           style={{
                             padding: '4px 12px', borderRadius: '8px', fontSize: '11px', fontWeight: 700,
-                            border: 'none', cursor: 'pointer',
+                            border: 'none', cursor: 'pointer', transition: 'all 0.15s',
                             background: posterSize === key ? '#1E293B' : '#F1F5F9',
                             color: posterSize === key ? 'white' : '#64748B',
                           }}>
